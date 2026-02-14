@@ -3,163 +3,184 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For Sanjana ❤️</title>
+<title>Adnan ❤️ Sanjana</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
 
 <style>
-body {
-    margin: 0;
-    height: 100vh;
-    background: linear-gradient(135deg, #ff758c, #ff7eb3);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-family: 'Poppins', sans-serif;
-    text-align: center;
-    overflow: hidden;
-    color: white;
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
 }
 
-/* Floating Hearts */
-.heart {
-    position: absolute;
-    color: rgba(255,255,255,0.6);
-    animation: float 6s linear infinite;
-    font-size: 20px;
-}
-@keyframes float {
-    from { transform: translateY(100vh); }
-    to { transform: translateY(-10vh); }
-}
-
-.container {
-    background: rgba(255,255,255,0.1);
-    padding: 40px;
-    border-radius: 20px;
-    backdrop-filter: blur(10px);
-    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
-    max-width: 550px;
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(-45deg,#ff4e8a,#ff6fa5,#ff8dc7,#ffc1da);
+    background-size:400% 400%;
+    animation:gradient 10s ease infinite;
+    overflow:hidden;
 }
 
-h1 {
-    font-size: 28px;
-    margin-bottom: 20px;
+@keyframes gradient{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
 }
 
-button {
-    padding: 12px 25px;
-    margin: 10px;
-    border: none;
-    border-radius: 30px;
-    font-size: 16px;
-    cursor: pointer;
-    transition: 0.3s;
+.card{
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(20px);
+    padding:50px;
+    border-radius:25px;
+    text-align:center;
+    color:white;
+    box-shadow:0 25px 60px rgba(0,0,0,0.3);
+    width:90%;
+    max-width:550px;
+    transition:0.4s;
 }
 
-.yes {
-    background: #ff4b6e;
-    color: white;
+.top-title{
+    font-size:22px;
+    font-weight:600;
+    margin-bottom:5px;
 }
 
-.no {
-    background: white;
-    color: #ff4b6e;
+.since{
+    font-size:14px;
+    font-weight:300;
+    margin-bottom:25px;
+    opacity:0.85;
 }
 
-button:hover {
-    transform: scale(1.1);
+h1{
+    font-size:26px;
+    margin-bottom:30px;
+    font-weight:500;
 }
 
-#message {
-    margin-top: 20px;
-    font-weight: bold;
-    min-height: 40px;
+button{
+    padding:14px 30px;
+    border:none;
+    border-radius:50px;
+    font-size:16px;
+    margin:10px;
+    cursor:pointer;
+    transition:0.3s;
 }
 
-.celebration {
-    font-size: 60px;
-    animation: zoom 1s ease infinite alternate;
+.yes{
+    background:white;
+    color:#ff4e8a;
+    font-weight:600;
 }
 
-@keyframes zoom {
-    from { transform: scale(1); }
-    to { transform: scale(1.2); }
+.no{
+    background:transparent;
+    border:2px solid white;
+    color:white;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+#response{
+    margin-top:20px;
+    font-weight:500;
+    min-height:30px;
+}
+
+canvas{
+    position:fixed;
+    pointer-events:none;
+    top:0;
+    left:0;
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
-    <h1 id="question"></h1>
-    <button class="yes" onclick="yesClicked()">Yes 💖</button>
-    <button class="no" onclick="noClicked()">No 🙈</button>
-    <br>
-    <button onclick="playMusic()">🎵 Play Music</button>
-    <div id="message"></div>
+<div class="card">
+    <div class="top-title">Adnan ❤️ Sanjana</div>
+    <div class="since">Since 11 December 2024</div>
+
+    <h1>Sanjana, will you be my Valentine? 💖</h1>
+    <button class="yes" onclick="sayYes()">Yes 💘</button>
+    <button class="no" onclick="sayNo()">No 🙈</button>
+    <div id="response"></div>
 </div>
 
-<audio id="bgMusic" loop>
-<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
-</audio>
+<canvas id="confetti"></canvas>
 
 <script>
-// Typewriter Effect
-const text = "Sanjana, will you be my Valentine? 💖";
-let i = 0;
-function typeWriter() {
-    if (i < text.length) {
-        document.getElementById("question").innerHTML += text.charAt(i);
-        i++;
-        setTimeout(typeWriter, 80);
-    }
-}
-typeWriter();
-
-// Floating Hearts Generator
-for (let i = 0; i < 25; i++) {
-    let heart = document.createElement("div");
-    heart.className = "heart";
-    heart.innerHTML = "💖";
-    heart.style.left = Math.random() * 100 + "vw";
-    heart.style.animationDuration = (Math.random() * 5 + 3) + "s";
-    document.body.appendChild(heart);
-}
-
-// Music
-function playMusic() {
-    document.getElementById("bgMusic").play();
-}
-
-// Button Logic
 let noCount = 0;
 
-function yesClicked() {
+function sayYes(){
     document.body.innerHTML = 
-        <div style="display:flex;justify-content:center;align-items:center;height:100vh;flex-direction:column;background:linear-gradient(135deg,#ff4b6e,#ff758c);color:white;text-align:center;">
-            <div class="celebration">🎉🎊💍💖🥰</div>
-            <h1>She Said YESSSS! 💕</h1>
-            <p>You just made me the happiest person alive ❤️</p>
+        <div style="height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;background:linear-gradient(135deg,#ff4e8a,#ff9ecf);color:white;text-align:center;">
+            <h1 style="font-size:40px;">She Said YESSSS 💍💖</h1>
+            <p style="margin-top:20px;font-size:18px;">Forever starts from 11 December 2024 ❤️</p>
         </div>
     ;
+    startConfetti();
 }
 
-function noClicked() {
+function sayNo(){
     noCount++;
+    const response = document.getElementById("response");
     const noBtn = document.querySelector(".no");
 
-    if (noCount == 1) {
-        document.getElementById("message").innerHTML =
-        "Not accepted 😢 Try again maybe?";
-    } 
-    else if (noCount == 2) {
-        document.getElementById("message").innerHTML =
-        "Nice try 😏 But destiny says YES!";
-    } 
-    else {
-        noBtn.style.position = "absolute";
-        noBtn.style.top = Math.random() * window.innerHeight + "px";
-        noBtn.style.left = Math.random() * window.innerWidth + "px";
+    if(noCount===1){
+        response.innerHTML="Not accepted 😢 Are you sure?";
     }
+    else if(noCount===2){
+        response.innerHTML="Nice try 😏 But destiny says YES.";
+    }
+    else{
+        noBtn.style.position="absolute";
+        noBtn.style.top=Math.random()*80+"vh";
+        noBtn.style.left=Math.random()*80+"vw";
+        noBtn.style.transform="scale("+(1-(noCount*0.05))+")";
+    }
+}
+
+/* Confetti */
+const canvas=document.getElementById("confetti");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let pieces=[];
+
+function startConfetti(){
+    for(let i=0;i<200;i++){
+        pieces.push({
+            x:Math.random()*canvas.width,
+            y:Math.random()*canvas.height,
+            r:Math.random()*6+4,
+            d:Math.random()*200
+        });
+    }
+    animate();
+}
+
+function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle="white";
+    pieces.forEach(p=>{
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.r,0,Math.PI*2,true);
+        ctx.fill();
+        p.y+=2;
+        if(p.y>canvas.height){p.y=0;}
+    });
+    requestAnimationFrame(animate);
 }
 </script>
 
